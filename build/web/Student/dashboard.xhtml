@@ -120,9 +120,9 @@
 
 
 
-                <!-- Edit Profile -->
+                <!-- Edit Profile 
                 <div class="ui-g-3">
-                    <p:commandLink actionListener="#{studentBean.loadProfile}"
+                    <p:commandLink actionListener="{studentBean.loadProfile}"
                                    onclick="PF('editProfileDlg').show();"
                                    styleClass="card-link">
 
@@ -135,7 +135,7 @@
 
                     </p:commandLink>
                 </div>
-
+-->
 
 
             </div>
@@ -151,13 +151,13 @@
                 <h:panelGrid columns="2" cellpadding="5">
 
                     <h:outputText value="First Name" />
-                    <p:inputText value="#{studentBean.selectedStudent.firstname}" />
+                    <p:outputLabel value="#{studentLoginBean.loggedInStudent.firstname}" />
 
                     <h:outputText value="Middle Name" />
-                    <p:inputText value="#{studentBean.selectedStudent.middlename}" />
+                    <p:outputLabel value="#{studentBean.selectedStudent.middlename}" />
 
                     <h:outputText value="Last Name" />
-                    <p:inputText value="#{studentBean.selectedStudent.lastname}" />
+                    <p:outputLabel value="#{studentBean.selectedStudent.lastname}" />
 
                     <h:outputText value="Email" />
                     <p:inputText value="#{studentBean.selectedStudent.email}" />
@@ -170,9 +170,7 @@
                                      rows="3"
                                      cols="30"/>
 
-                    <h:outputText value="Birth Date" />
-                    <p:calendar value="#{studentBean.selectedStudent.dob}"
-                                pattern="MM/dd/yyyy" />
+                   
 
                 </h:panelGrid>
 
