@@ -88,10 +88,7 @@
                 <p:menuitem value="Payments"
                             outcome="/Student/student-payment-history"/>
 
-                <p:menuitem value="Profile"
-                            actionListener="#{studentBean.loadProfile}"
-                            oncomplete="PF('editProfileDlg').show();" />
-
+               
                 <p:menuitem value="Logout"
                             action="#{loginBean.logout}"
                             icon="ui-icon-power"/>
@@ -113,5 +110,8 @@
         </div>
 
     </h:body>
+ <!--p:menuitem value="Profile"
+                            actionListener="{studentBean.loadProfile}"
+                            oncomplete="PF('editProfileDlg').show();" /-->
 
 </html>
