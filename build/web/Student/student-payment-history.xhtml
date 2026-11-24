@@ -1,195 +1,389 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<ui:composition
-    xmlns="http://www.w3.org/1999/xhtml"
-    xmlns:h="http://java.sun.com/jsf/html"
-    xmlns:ui="http://java.sun.com/jsf/facelets"
-    xmlns:p="http://primefaces.org/ui"
-    template="/template/layout_student.xhtml"
-    xmlns:f="http://xmlns.jcp.org/jsf/core">
 
-    <ui:define name="content">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
 
-        <h:form id="paymentHistoryForm">
+    <ui:composition template="/template/layout_student.xhtml">
 
-            <p:messages id="msgs" showDetail="true"/>
+        <ui:define name="content">
 
-            <!-- HEADER -->
-            <div class="page-header">
-                <h2>
-                    <i class="pi pi-wallet"></i>
-                    Student Payment History
-                </h2>
-                <p>
-                    Search students and view payment transactions.
-                </p>
+            <h:outputStylesheet>
+                .payment-page {
+                padding: 25px;
+                font-family: Arial, sans-serif;
+                color: #334155;
+                }
+
+                .page-header {
+                margin-bottom: 25px;
+                }
+
+                .page-header h2 {
+                font-size: 26px;
+                font-weight: 700;
+                color: #243b53;
+                margin-bottom: 8px;
+                }
+
+                .page-header p {
+                color: #64748b;
+                font-size: 14px;
+                }
+
+                .info-card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                padding: 22px;
+                margin-bottom: 25px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+                }
+
+                .card-title {
+                font-size: 17px;
+                font-weight: bold;
+                color: #243b53;
+                margin-bottom: 20px;
+                }
+
+                .student-info {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                }
+
+                .info-label {
+                font-size: 12px;
+                color: #64748b;
+                text-transform: uppercase;
+                margin-bottom: 6px;
+                }
+
+                .info-value {
+                font-size: 15px;
+                font-weight: 600;
+                color: #334155;
+                }
+
+                .history-card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                padding: 22px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+                }
+
+                .history-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 18px;
+                }
+
+                .history-header h3 {
+                font-size: 18px;
+                font-weight: bold;
+                color: #243b53;
+                margin: 0;
+                }
+
+                .payment-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+                }
+
+                .payment-table th {
+                background: #f1f5f9;
+                color: #475569;
+                padding: 13px 12px;
+                text-align: left;
+                border-bottom: 1px solid #e2e8f0;
+                }
+
+                .payment-table td {
+                padding: 14px 12px;
+                border-bottom: 1px solid #edf2f7;
+                vertical-align: middle;
+                }
+
+                .payment-table tr:hover td {
+                background: #f8fafc;
+                }
+
+                .payment-status {
+                display: inline-block;
+                padding: 5px 11px;
+                border-radius: 20px;
+                font-size: 11px;
+                font-weight: bold;
+                }
+
+                .status-verified {
+                background: #dcfce7;
+                color: #166534;
+                }
+
+                .status-pending {
+                background: #fef3c7;
+                color: #92400e;
+                }
+
+                .status-rejected {
+                background: #fee2e2;
+                color: #991b1b;
+                }
+
+                .status-default {
+                background: #e2e8f0;
+                color: #475569;
+                }
+
+                .amount {
+                font-weight: bold;
+                color: #243b53;
+                white-space: nowrap;
+                }
+
+                .empty-state {
+                text-align: center;
+                padding: 45px 15px;
+                color: #64748b;
+                }
+
+                .empty-state h4 {
+                color: #334155;
+                margin-bottom: 8px;
+                }
+
+                .table-wrapper {
+                width: 100%;
+                overflow-x: auto;
+                }
+
+                @media(max-width: 768px) {
+                .student-info {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                }
+
+                .payment-page {
+                padding: 15px;
+                }
+
+                .history-card,
+                .info-card {
+                padding: 15px;
+                }
+
+                .history-header {
+                align-items: flex-start;
+                }
+                }
+            </h:outputStylesheet>
+
+            <div class="payment-page">
+
+                <!-- PAGE HEADER -->
+                <div class="page-header">
+                    <h2>Student Payment History</h2>
+                    <p>
+                        View your payment transactions,
+                        payment references, and verification status.
+                    </p>
+                </div>
+
+                <h:form id="paymentHistoryForm">
+
+                    <!-- STUDENT INFORMATION -->
+                    <div class="info-card">
+
+                        <div class="card-title">
+                            Student Information
+                        </div>
+
+                        <div class="student-info">
+
+                            <div>
+                                <div class="info-label">
+                                    Student Number
+                                </div>
+
+                                <div class="info-value">
+                                    #{studentPaymentHistoryBean.student.studno}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="info-label">
+                                    Student Name
+                                </div>
+
+                                <div class="info-value">
+                                    #{studentPaymentHistoryBean.student.lastname},
+                                    #{studentPaymentHistoryBean.student.firstname}
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="info-label">
+                                    Program
+                                </div>
+
+                                <div class="info-value">
+                                    #{studentPaymentHistoryBean.student.program_enrolled}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PAYMENT HISTORY -->
+                    <div class="history-card">
+
+                        <div class="history-header">
+                            <h3>Payment Transactions</h3>
+                        </div>
+
+                        <!-- TRANSACTION TABLE -->
+                        <h:panelGroup
+                            layout="block"
+                            rendered="#{not empty studentPaymentHistoryBean.paymentList}">
+
+                            <div class="table-wrapper">
+
+                                <h:dataTable
+                                    value="#{studentPaymentHistoryBean.paymentList}"
+                                    var="pay"
+                                    styleClass="payment-table">
+
+                                    <!-- PAYMENT DATE -->
+                                    <h:column>
+                                        <f:facet name="header">
+                                            Payment Date
+                                        </f:facet>
+
+                                        <h:outputText value="#{pay.paymentDate}">
+                                            <f:convertDateTime pattern="MMM dd, yyyy"/>
+                                        </h:outputText>
+                                    </h:column>
+
+                                    <!-- REFERENCE -->
+                                    <h:column>
+                                        <f:facet name="header">
+                                            Reference Number
+                                        </f:facet>
+
+                                        <h:outputText
+                                            value="#{pay.paymentReferenceNumber}"/>
+                                    </h:column>
+
+                                    <!-- AMOUNT -->
+                                    <h:column>
+                                        <f:facet name="header">
+                                            Amount Paid
+                                        </f:facet>
+
+                                        <h:outputText
+                                            value="#{pay.amountPaid}"
+                                            styleClass="amount">
+                                            <f:convertNumber
+                                                type="currency"
+                                                currencySymbol="₱"/>
+                                        </h:outputText>
+                                    </h:column>
+
+                                    <!-- PAYMENT METHOD -->
+                                    <h:column>
+                                        <f:facet name="header">
+                                            Payment Method
+                                        </f:facet>
+
+                                        #{pay.paymentMethod}
+                                    </h:column>
+
+                                    <!-- STATUS -->
+                                    <h:column>
+                                        <f:facet name="header">
+                                            Status
+                                        </f:facet>
+
+                                        <h:panelGroup
+                                            rendered="#{pay.paymentStatus eq 'VERIFIED'}"
+                                            styleClass="payment-status status-verified">
+                                            Verified
+                                        </h:panelGroup>
+
+                                        <h:panelGroup
+                                            rendered="#{pay.paymentStatus eq 'PENDING'}"
+                                            styleClass="payment-status status-pending">
+                                            Pending
+                                        </h:panelGroup>
+
+                                        <h:panelGroup
+                                            rendered="#{pay.paymentStatus eq 'REJECTED'}"
+                                            styleClass="payment-status status-rejected">
+                                            Rejected
+                                        </h:panelGroup>
+
+                                        <h:panelGroup
+                                            rendered="#{pay.paymentStatus ne 'VERIFIED'
+                                                        and pay.paymentStatus ne 'PENDING'
+                                                        and pay.paymentStatus ne 'REJECTED'}"
+                                            styleClass="payment-status status-default">
+                                            #{pay.paymentStatus}
+                                        </h:panelGroup>
+
+                                    </h:column>
+
+                                    <!-- REMARKS -->
+                                    <h:column>
+                                        <f:facet name="header">
+                                            Remarks
+                                        </f:facet>
+
+                                        #{pay.remarks}
+                                    </h:column>
+
+                                </h:dataTable>
+
+                            </div>
+
+                        </h:panelGroup>
+
+                        <!-- EMPTY STATE -->
+                        <h:panelGroup
+                            layout="block"
+                            rendered="#{empty studentPaymentHistoryBean.paymentList}">
+
+                            <div class="empty-state">
+                                <h:outputText
+                                    value="&#xf09d;"
+                                    styleClass="fa fa-credit-card"
+                                    style="font-size: 40px; color: #94a3b8;"/>
+
+                                <h4>No Payment Transactions</h4>
+
+                                <p>
+                                    You don't have any recorded payment
+                                    transactions yet.
+                                </p>
+                            </div>
+
+                        </h:panelGroup>
+
+                    </div>
+
+                </h:form>
+
             </div>
 
-            <!-- SEARCH PANEL -->
-            <p:panel header="Search Student" styleClass="card-panel">
+        </ui:define>
 
-                <p:panelGrid columns="5" layout="grid"
-                             style="width:100%;">
+    </ui:composition>
 
-                    <p:outputLabel value="Student No"/>
-
-                    <p:inputText value="#{paymentBean.searchStudentNo}"
-                                 placeholder="Enter Student No"/>
-
-                    <p:outputLabel value="Student Name"/>
-
-                    <p:inputText value="#{paymentBean.searchStudentName}"
-                                 placeholder="Enter Student Name"/>
-
-                    <p:commandButton value="Search"
-                                     icon="pi pi-search"
-                                     update="studentTable paymentTable"
-                                     action="#{paymentBean.searchStudents}"/>
-
-                </p:panelGrid>
-
-            </p:panel>
-
-            <br/>
-
-            <!-- STUDENT SEARCH RESULTS -->
-            <p:panel header="Search Results"
-                     rendered="#{not empty paymentBean.studentSearchResults}">
-
-                <p:dataTable id="studentTable"
-                             value="#{paymentBean.studentSearchResults}"
-                             var="student"
-                             selectionMode="single"
-                             rowKey="#{student.studentNo}"
-                             selection="#{paymentBean.selectedStudent}">
-
-                    <p:ajax event="rowSelect"
-                            listener="#{paymentBean.loadStudentPayments}"
-                            update="paymentTable printBtn"/>
-
-                    <p:column headerText="Student No">
-                        #{student.studentNo}
-                    </p:column>
-
-                    <p:column headerText="Name">
-                        #{student.lastName},
-                        #{student.firstName}
-                    </p:column>
-
-                    <p:column headerText="Program">
-                        #{student.programName}
-                    </p:column>
-
-                </p:dataTable>
-
-            </p:panel>
-
-            <br/>
-
-            <!-- PAYMENT HISTORY -->
-            <p:panel id="paymentTable"
-                     header="Payment History"
-                     rendered="#{not empty paymentBean.studentPayments}">
-
-                <p:dataTable value="#{paymentBean.studentPayments}"
-                             var="pay"
-                             paginator="true"
-                             rows="10"
-                             reflow="true">
-
-                    <p:column headerText="Payment ID">
-                        #{pay.paymentId}
-                    </p:column>
-
-                    <p:column headerText="Reference No">
-                        #{pay.paymentReferenceNumber}
-                    </p:column>
-
-                    <p:column headerText="Payment Method">
-                        #{pay.paymentMethod}
-                    </p:column>
-
-                    <p:column headerText="Amount">
-
-                        <h:outputText value="#{pay.amountPaid}">
-                            <f:convertNumber type="currency"
-                                             currencySymbol="₱"/>
-                        </h:outputText>
-
-                    </p:column>
-
-                    <p:column headerText="Status">
-
-                        <span class="status-badge #{pay.paymentStatus.toLowerCase()}">
-                            #{pay.paymentStatus}
-                        </span>
-
-                    </p:column>
-
-                    <p:column headerText="Remarks">
-                        #{pay.remarks}
-                    </p:column>
-
-                    <p:column headerText="Date">
-
-                        <h:outputText value="#{pay.paymentDate}">
-                            <f:convertDateTime
-                                pattern="MMM dd, yyyy hh:mm a"/>
-                        </h:outputText>
-
-                    </p:column>
-
-                </p:dataTable>
-
-            </p:panel>
-
-            <br/>
-
-            <!-- PRINT SOA BUTTON -->
-            <p:commandButton id="printBtn"
-                             value="Print SOA"
-                             icon="pi pi-print"
-                             type="button"
-                             onclick="PF('soaDlg').show()"
-                             rendered="#{not empty paymentBean.studentPayments}"/>
-
-        </h:form>
-
-
-        <!-- SOA DIALOG -->
-        <p:dialog header="Generate Statement of Account"
-                  widgetVar="soaDlg"
-                  modal="true"
-                  resizable="false"
-                  width="500">
-
-            <h:form id="soaForm">
-
-                <p:panelGrid columns="2" style="width:100%;">
-
-                    <p:outputLabel value="From Date"/>
-
-                    <p:datePicker value="#{paymentBean.fromDate}"
-                                  pattern="MM/dd/yyyy"/>
-
-                    <p:outputLabel value="To Date"/>
-
-                    <p:datePicker value="#{paymentBean.toDate}"
-                                  pattern="MM/dd/yyyy"/>
-
-                </p:panelGrid>
-
-                <br/>
-
-                <p:commandButton value="Generate SOA"
-                                 icon="pi pi-file-pdf"
-                                 ajax="false"
-                                 action="#{paymentBean.printSOA}"/>
-
-            </h:form>
-
-        </p:dialog>
-
-    </ui:define>
-
-</ui:composition>
+</html>
