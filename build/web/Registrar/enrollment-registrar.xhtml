@@ -86,14 +86,16 @@
             <!-- ========================= -->
             <p:panel header="Student Search">
 
-                <p:inputText value="#{enrollmentBean.searchKeyword}" 
+                <p:inputText id="searchKeyword"
+                             value="#{enrollmentBean.searchKeyword}"
                              placeholder="Enter Student ID or Name"
                              style="width:300px" />
 
-                <p:commandButton value=" 🔍 Search"
+                <p:commandButton value="🔍 Search"
                                  actionListener="#{enrollmentBean.searchStudent}"
-                                 update="msg subjectPanel studentDialog"
-                                 process="@form" />
+                                 process="@this searchKeyword"
+                                 update="msg studentDialog"
+                                 oncomplete="PF('studentDialog').show();" />
 
             </p:panel>
 
@@ -252,11 +254,11 @@
                     <p:column headerText="Units">
                         #{sub.units}
                     </p:column>
-
-                    <p:column headerText="Type">
-                        #{sub.courseType}
-                    </p:column>
-
+                    <!-- 
+                                        <p:column headerText="Type">
+                                            {sub.courseType}
+                                        </p:column>
+                    -->
                 </p:dataTable>
                 <br/>
 
@@ -276,9 +278,13 @@
                       header="Select Student"
                       widgetVar="studentDialog"
                       modal="true"
-                      width="600">
+                      appendTo="@(body)"
+                      width="600"
+                      resizable="false"
+                      closable="true">
 
-                <p:dataTable value="#{enrollmentBean.searchResults}"
+                <p:dataTable id="studentResults"
+                             value="#{enrollmentBean.searchResults}"
                              var="s"
                              paginator="true"
                              rows="5"
@@ -296,15 +302,15 @@
                         #{s.program_enrolled}
                     </p:column>
 
-                    <!-- ✅ SAFE SELECTION -->
                     <p:column headerText="Action">
-                        <p:commandButton value="✅ Select"
-                                         actionListener="#{enrollmentBean.selectStudent}"
+                        <p:commandButton value="Select"
+                                         action="#{enrollmentBean.selectStudent}"
                                          process="@this"
-                                         update="subjectPanel msg">
+                                         update=":mainForm:subjectPanel :mainForm:msg"
+                                         oncomplete="if (!args.validationFailed) PF('studentDialog').hide();">
 
-                            <f:setPropertyActionListener 
-                                target="#{enrollmentBean.tempStudent}" 
+                            <f:setPropertyActionListener
+                                target="#{enrollmentBean.tempStudent}"
                                 value="#{s}" />
 
                         </p:commandButton>
@@ -366,11 +372,11 @@
                         <p:column headerText="Units" style="text-align:center;">
                             #{s.units}
                         </p:column>
-                        
-                        <p:column headerText="Type" style="text-align:center;">
-                            #{s.courseType}
-                        </p:column>
 
+                        <!--                     <p:column headerText="Type" style="text-align:center;">
+                                                {s.courseType}
+                                            </p:column>
+                        -->
                     </p:dataTable>
 
                     <br/>
@@ -469,6 +475,7 @@
             </p:dialog>
 
         </h:form>
+
 
     </ui:define>
 </ui:composition>
