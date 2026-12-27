@@ -41,11 +41,11 @@
                             </p:column>
 
                             <p:column headerText="Action" style="width:150px;text-align:center;">
-                                <p:commandButton value="Approve"
-                                                 icon="pi pi-check"
+                                <p:commandButton value="✅ Approve"
                                                  styleClass="ui-button-success"
                                                  action="#{registrarBean.approve(e)}"
-                                                 update="approvalForm msgs" />
+                                                 process="@this"
+                                                 update=":approvalForm:msgs :approvalForm:pendingTable" />
                             </p:column>
 
                         </p:dataTable>

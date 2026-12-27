@@ -93,7 +93,7 @@
                             <p:column headerText="Actions"
                                       style="width:150px;text-align:center">
 
-                                <p:commandButton icon="ui-icon-pencil"
+                                <p:commandButton icon="ui-icon-pencil" value="Update"
                                                  title="Edit"
                                                  actionListener="#{programBean.editProgram(p)}"
                                                  update="programForm"
@@ -101,7 +101,7 @@
 
                                 <p:spacer width="5"/>
 
-                                <p:commandButton icon="ui-icon-trash"
+                                <p:commandButton icon="ui-icon-trash" value="Remove"
                                                  title="Delete"
                                                  actionListener="#{programBean.confirmDelete(p)}"
                                                  oncomplete="PF('deleteDialog').show()"

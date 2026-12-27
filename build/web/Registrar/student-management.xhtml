@@ -245,14 +245,12 @@
             <div style="margin-top:20px;text-align:right">
 
                 <p:commandButton
-                    value="Save Student"
-                    icon="ui-icon-disk"
+                    value="💾 Save Student"
                     action="#{studentBean.saveStudent}"
                     update=":studentForm:msgs"/>
 
                 <p:commandButton
-                    value="Clear"
-                    icon="ui-icon-refresh"
+                    value="🔄 Clear"
                     process="@this"
                     action="#{studentBean.clearForm}"
                     update="@form"

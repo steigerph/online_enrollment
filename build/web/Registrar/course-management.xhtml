@@ -73,14 +73,18 @@
 
                 <p:separator/>
 
+                <!-- SAVE COURSE -->
                 <p:commandButton
                     value="#{courseBean.course.courseId == 0 ? '💾 Add Course' : '✏ Update Course'}"
                     action="#{courseBean.saveCourse}"
+                    process="@this course_code course_title units"
                     update="courseForm"/>
 
+                <!-- RESET -->
                 <p:commandButton
                     value="🔄 Reset"
                     action="#{courseBean.clearForm}"
+                    process="@this"
                     update="courseForm"
                     styleClass="p-button-secondary"/>
 
@@ -116,14 +120,20 @@
 
                 <p:separator/>
 
-                <p:commandButton value="✏ Edit Selected"
-                                 action="#{courseBean.editSelected}"
-                                 update="courseForm"/>
+                <!-- EDIT SELECTED -->
+                <p:commandButton
+                    value="✏ Edit Selected"
+                    action="#{courseBean.editSelected}"
+                    process="@this"
+                    update="courseForm"/>
 
-                <p:commandButton value="🗑 Delete Selected"
-                                 action="#{courseBean.deleteSelected}"
-                                 update="courseForm"
-                                 styleClass="p-button-danger"/>
+                <!-- DELETE SELECTED -->
+                <p:commandButton
+                    value="🗑 Delete Selected"
+                    action="#{courseBean.deleteSelected}"
+                    process="@this"
+                    update="courseForm"
+                    styleClass="p-button-danger"/>
 
             </p:panel>
 
