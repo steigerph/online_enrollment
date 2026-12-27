@@ -61,9 +61,11 @@
 
                             <p:selectOneMenu id="currYearFilter"
                                              value="#{courseBean.selectedCurrYear}">
+<!--                                
                                 <f:selectItem itemLabel="Select Year"
-                                              itemValue="#{null}"
+                                              itemValue="{null}"
                                               noSelectionOption="true"/>
+-->
                                 <f:selectItems value="#{courseBean.curriculumYearList}"
                                                var="cy"
                                                itemValue="#{cy}"
